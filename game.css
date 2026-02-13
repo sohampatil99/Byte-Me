@@ -1,0 +1,174 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: #000;
+  height: 100vh;
+  overflow: hidden;
+  color: #e6ccff;
+}
+
+/* ===== BASE GRID ===== */
+.geo-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(200,140,255,0.32) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,140,255,0.32) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ===== GRID GLOW (CURSOR FOLLOW) ===== */
+.geo-grid-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(200,140,255,0.55),
+    rgba(200,140,255,0.3) 30%,
+    rgba(200,140,255,0.12) 50%,
+    transparent 65%
+  );
+
+  mix-blend-mode: screen;
+}
+
+/* ===== CENTER WRAPPER ===== */
+.game-wrapper {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== MAP RECTANGLE ===== */
+.map-container {
+  position: relative;
+  width: 85%;
+  height: 85%;
+  background: rgba(15, 0, 30, 0.9);
+  border-radius: 18px;
+  border: 1px solid rgba(180,120,255,0.4);
+  box-shadow:
+    0 0 40px rgba(120,40,255,0.35),
+    inset 0 0 30px rgba(120,40,255,0.15);
+  overflow: hidden;
+}
+
+/* ===== MAP PLACEHOLDER ===== */
+#map {
+  width: 100%;
+  height: 100%;
+  background: #0b0015;
+}
+
+/* ===== MAP CONTROLS ===== */
+.map-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+}
+
+/* ===== ZOOM BUTTONS ===== */
+.zoom-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(120,40,255,0.85);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(180,120,255,0.9);
+  transition: transform 0.2s ease;
+}
+
+.zoom-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ===== FULLSCREEN ===== */
+.fullscreen-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(120,40,255,0.85);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(120,40,255,0.8);
+}
+
+.fullscreen-btn:hover {
+  transform: scale(1.08);
+}
+/* ===== FANCY SOFT GLOW CURSOR ===== */
+
+body {
+  cursor: none; /* hide default */
+}
+
+/* ===== GLOBAL CUSTOM CURSOR ===== */
+body {
+  cursor: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>\
+<circle cx='16' cy='16' r='3' fill='rgb(200,140,255)'/>\
+<line x1='16' y1='0' x2='16' y2='10' stroke='rgb(200,140,255)' stroke-width='1'/>\
+<line x1='16' y1='22' x2='16' y2='32' stroke='rgb(200,140,255)' stroke-width='1'/>\
+<line x1='0' y1='16' x2='10' y2='16' stroke='rgb(200,140,255)' stroke-width='1'/>\
+<line x1='22' y1='16' x2='32' y2='16' stroke='rgb(200,140,255)' stroke-width='1'/>\
+</svg>") 16 16, crosshair;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0015;
+}
+
+/* Fullscreen map */
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Purple aesthetic overlay */
+#map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #2a004d 0%, #0b0015 70%);
+  opacity: 0.5;
+  pointer-events: none;
+}

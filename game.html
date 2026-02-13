@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Urban Conquest – Game</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+  <!-- BACKGROUND GRID -->
+  <div class="geo-grid"></div>
+  <div class="geo-grid-glow"></div
+  <div id="map"></div>
+  <!-- CENTERED GAME AREA -->
+  <div class="game-wrapper">
+
+    <div class="map-container">
+
+      <!-- MAP PLACEHOLDER (TEAMMATE WILL RENDER MAP HERE) -->
+      <div id="map"></div>
+
+      <!-- MAP CONTROLS -->
+      <div class="map-controls">
+        <button class="zoom-btn"><span>+</span></button>
+        <button class="zoom-btn"><span>−</span></button>
+        <button class="fullscreen-btn">⛶</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <script src="map.js"></script>
+  <script src="territory.js"></script>
+  <script src="game.js"></script>
+
+
+
+</body>
+</html>
